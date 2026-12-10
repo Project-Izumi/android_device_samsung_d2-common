@@ -148,3 +148,6 @@ $(call inherit-product, device/samsung/msm8960-common/msm8960.mk)
 
 # Install the existing GPS configuration module exactly once.
 PRODUCT_PACKAGES += gps.conf
+
+# Legacy Qualcomm display.qservice uses /dev/vndbinder during composer startup.
+PRODUCT_PACKAGES += vndservicemanager
