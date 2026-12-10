@@ -10,6 +10,8 @@ LOCAL_MODULE_TAGS := optional
 LOCAL_SHARED_LIBRARIES := \
     libutils \
     libcutils \
+    liblog \
+    libprocessgroup \
     libgps.utils \
     libdl
 
