@@ -27,6 +27,9 @@
 
 TARGET_SPECIFIC_HEADER_PATH += device/samsung/d2-common/include
 
+# Legacy d2 HALs are exposed through Android 11 HIDL compatibility services.
+DEVICE_MANIFEST_FILE := device/samsung/d2-common/manifest.xml
+
 # Bootloader
 TARGET_BOOTLOADER_BOARD_NAME := MSM8960
 
