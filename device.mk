@@ -18,6 +18,10 @@
 ## Get non-open-source specific aspects if available
 $(call inherit-product-if-exists, vendor/samsung/d2-common/d2-common-vendor.mk)
 
+# Mount the system/root image before executing Android 11 second-stage init.
+PRODUCT_COPY_FILES += \
+    device/samsung/d2-common/rootdir/etc/fstab.ramdisk:$(TARGET_COPY_OUT_RAMDISK)/fstab.qcom
+
 ## overlays
 DEVICE_PACKAGE_OVERLAYS += device/samsung/d2-common/overlay
 
