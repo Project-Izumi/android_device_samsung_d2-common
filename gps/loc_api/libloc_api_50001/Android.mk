@@ -36,20 +36,12 @@ LOCAL_CFLAGS += \
      -D_ANDROID_
 
 LOCAL_C_INCLUDES:= \
-    $(TARGET_OUT_HEADERS)/gps.utils \
-    $(TARGET_OUT_HEADERS)/libloc_core \
-    device/samsung/msm8960-common/gps/loc_api/libloc_api_50001
+    device/samsung/d2-common/gps/utils \
+    device/samsung/d2-common/gps/utils/platform_lib_abstractions \
+    device/samsung/d2-common/gps/core \
+    device/samsung/d2-common/gps/loc_api/libloc_api_50001
 
-LOCAL_COPY_HEADERS_TO:= libloc_eng/
-LOCAL_COPY_HEADERS:= \
-   LocEngAdapter.h \
-   loc.h \
-   loc_eng.h \
-   loc_eng_xtra.h \
-   loc_eng_ni.h \
-   loc_eng_agps.h \
-   loc_eng_msg.h \
-   loc_eng_log.h
+LOCAL_EXPORT_C_INCLUDE_DIRS := $(LOCAL_PATH)
 
 LOCAL_PRELINK_MODULE := false
 
@@ -87,8 +79,9 @@ endif
 
 ## Includes
 LOCAL_C_INCLUDES:= \
-    $(TARGET_OUT_HEADERS)/gps.utils \
-    $(TARGET_OUT_HEADERS)/libloc_core
+    device/samsung/d2-common/gps/utils \
+    device/samsung/d2-common/gps/utils/platform_lib_abstractions \
+    device/samsung/d2-common/gps/core
 
 LOCAL_PRELINK_MODULE := false
 LOCAL_MODULE_PATH := $(TARGET_OUT_SHARED_LIBRARIES)/hw
