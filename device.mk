@@ -54,7 +54,6 @@ PRODUCT_PACKAGES += \
     libloc_eng
 
 PRODUCT_COPY_FILES += \
-    device/samsung/d2-common/gps/etc/gps.conf:system/etc/gps.conf \
     device/samsung/d2-common/gps/etc/sap.conf:system/etc/sap.conf
 
 # Sensors
@@ -117,3 +116,6 @@ $(call inherit-product, device/samsung/d2-common/system_prop.mk)
 
 # common msm8960
 $(call inherit-product, device/samsung/msm8960-common/msm8960.mk)
+
+# Install the existing GPS configuration module exactly once.
+PRODUCT_PACKAGES += gps.conf
