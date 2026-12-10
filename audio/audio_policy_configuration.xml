@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 Project Izumi. SPDX-License-Identifier: Apache-2.0
+     Converted from this device tree's audio_policy.conf. Primary PCM, direct,
+     voice and capture capabilities/routes are retained; no S4 mixer is used.
+     The disabled FAST output remains disabled. Hardware validation is pending.
+-->
+<audioPolicyConfiguration version="1.0" xmlns:xi="http://www.w3.org/2001/XInclude">
+    <globalConfiguration speaker_drc_enabled="false" />
+    <modules>
+        <module name="primary" halVersion="2.0">
+            <attachedDevices>
+                <item>Speaker</item>
+                <item>Earpiece</item>
+                <item>OUT_TELEPHONY_TX</item>
+                <item>Built-In Mic</item>
+                <item>Back Mic</item>
+                <item>IN_VOICE_CALL</item>
+                <item>IN_TELEPHONY_RX</item>
+                <item>IN_FM_TUNER</item>
+            </attachedDevices>
+            <defaultOutputDevice>Speaker</defaultOutputDevice>
+            <mixPorts>
+                <mixPort name="primary output" role="source" flags="AUDIO_OUTPUT_FLAG_PRIMARY">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="44100,48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO" />
+                </mixPort>
+                <mixPort name="multichannel output" role="source" flags="AUDIO_OUTPUT_FLAG_DIRECT">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="44100,48000" />
+                </mixPort>
+                <mixPort name="voice_tx output" role="source">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="8000,16000,48000" channelMasks="AUDIO_CHANNEL_OUT_STEREO,AUDIO_CHANNEL_OUT_MONO" />
+                </mixPort>
+                <mixPort name="voip_rx output" role="source" flags="AUDIO_OUTPUT_FLAG_DIRECT|AUDIO_OUTPUT_FLAG_VOIP_RX">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="8000,16000" channelMasks="AUDIO_CHANNEL_OUT_MONO" />
+                    <profile name="" format="AUDIO_FORMAT_AMR_NB" samplingRates="8000,16000" channelMasks="AUDIO_CHANNEL_OUT_MONO" />
+                    <profile name="" format="AUDIO_FORMAT_AMR_WB" samplingRates="8000,16000" channelMasks="AUDIO_CHANNEL_OUT_MONO" />
+                    <profile name="" format="AUDIO_FORMAT_QCELP" samplingRates="8000,16000" channelMasks="AUDIO_CHANNEL_OUT_MONO" />
+                    <profile name="" format="AUDIO_FORMAT_EVRC" samplingRates="8000,16000" channelMasks="AUDIO_CHANNEL_OUT_MONO" />
+                    <profile name="" format="AUDIO_FORMAT_EVRCB" samplingRates="8000,16000" channelMasks="AUDIO_CHANNEL_OUT_MONO" />
+                    <profile name="" format="AUDIO_FORMAT_EVRCWB" samplingRates="8000,16000" channelMasks="AUDIO_CHANNEL_OUT_MONO" />
+                    <profile name="" format="AUDIO_FORMAT_EVRCNW" samplingRates="8000,16000" channelMasks="AUDIO_CHANNEL_OUT_MONO" />
+                </mixPort>
+                <mixPort name="primary input" role="sink">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="8000,11025,12000,16000,22050,24000,32000,44100,48000" channelMasks="AUDIO_CHANNEL_IN_MONO,AUDIO_CHANNEL_IN_STEREO" />
+                    <profile name="" format="AUDIO_FORMAT_AMR_NB" samplingRates="8000,11025,12000,16000,22050,24000,32000,44100,48000" channelMasks="AUDIO_CHANNEL_IN_MONO,AUDIO_CHANNEL_IN_STEREO" />
+                    <profile name="" format="AUDIO_FORMAT_AMR_WB" samplingRates="8000,11025,12000,16000,22050,24000,32000,44100,48000" channelMasks="AUDIO_CHANNEL_IN_MONO,AUDIO_CHANNEL_IN_STEREO" />
+                    <profile name="" format="AUDIO_FORMAT_QCELP" samplingRates="8000,11025,12000,16000,22050,24000,32000,44100,48000" channelMasks="AUDIO_CHANNEL_IN_MONO,AUDIO_CHANNEL_IN_STEREO" />
+                    <profile name="" format="AUDIO_FORMAT_EVRC" samplingRates="8000,11025,12000,16000,22050,24000,32000,44100,48000" channelMasks="AUDIO_CHANNEL_IN_MONO,AUDIO_CHANNEL_IN_STEREO" />
+                    <profile name="" format="AUDIO_FORMAT_EVRCB" samplingRates="8000,11025,12000,16000,22050,24000,32000,44100,48000" channelMasks="AUDIO_CHANNEL_IN_MONO,AUDIO_CHANNEL_IN_STEREO" />
+                    <profile name="" format="AUDIO_FORMAT_EVRCWB" samplingRates="8000,11025,12000,16000,22050,24000,32000,44100,48000" channelMasks="AUDIO_CHANNEL_IN_MONO,AUDIO_CHANNEL_IN_STEREO" />
+                    <profile name="" format="AUDIO_FORMAT_EVRCNW" samplingRates="8000,11025,12000,16000,22050,24000,32000,44100,48000" channelMasks="AUDIO_CHANNEL_IN_MONO,AUDIO_CHANNEL_IN_STEREO" />
+                </mixPort>
+                <mixPort name="voice_rx input" role="sink">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT" samplingRates="8000,16000,48000" channelMasks="AUDIO_CHANNEL_IN_STEREO,AUDIO_CHANNEL_IN_MONO" />
+                </mixPort>
+            </mixPorts>
+            <devicePorts>
+                <devicePort tagName="Speaker" type="AUDIO_DEVICE_OUT_SPEAKER" role="sink" />
+                <devicePort tagName="Earpiece" type="AUDIO_DEVICE_OUT_EARPIECE" role="sink" />
+                <devicePort tagName="OUT_WIRED_HEADSET" type="AUDIO_DEVICE_OUT_WIRED_HEADSET" role="sink" />
+                <devicePort tagName="OUT_WIRED_HEADPHONE" type="AUDIO_DEVICE_OUT_WIRED_HEADPHONE" role="sink" />
+                <devicePort tagName="OUT_BLUETOOTH_SCO" type="AUDIO_DEVICE_OUT_BLUETOOTH_SCO" role="sink" />
+                <devicePort tagName="OUT_BLUETOOTH_SCO_HEADSET" type="AUDIO_DEVICE_OUT_BLUETOOTH_SCO_HEADSET" role="sink" />
+                <devicePort tagName="OUT_BLUETOOTH_SCO_CARKIT" type="AUDIO_DEVICE_OUT_BLUETOOTH_SCO_CARKIT" role="sink" />
+                <devicePort tagName="OUT_AUX_DIGITAL" type="AUDIO_DEVICE_OUT_AUX_DIGITAL" role="sink" />
+                <devicePort tagName="OUT_PROXY" type="AUDIO_DEVICE_OUT_PROXY" role="sink" />
+                <devicePort tagName="OUT_FM" type="AUDIO_DEVICE_OUT_FM" role="sink" />
+                <devicePort tagName="OUT_TELEPHONY_TX" type="AUDIO_DEVICE_OUT_TELEPHONY_TX" role="sink" />
+                <devicePort tagName="Built-In Mic" type="AUDIO_DEVICE_IN_BUILTIN_MIC" role="source" />
+                <devicePort tagName="IN_WIRED_HEADSET" type="AUDIO_DEVICE_IN_WIRED_HEADSET" role="source" />
+                <devicePort tagName="IN_BLUETOOTH_SCO_HEADSET" type="AUDIO_DEVICE_IN_BLUETOOTH_SCO_HEADSET" role="source" />
+                <devicePort tagName="Back Mic" type="AUDIO_DEVICE_IN_BACK_MIC" role="source" />
+                <devicePort tagName="IN_VOICE_CALL" type="AUDIO_DEVICE_IN_VOICE_CALL" role="source" />
+                <devicePort tagName="IN_FM_TUNER" type="AUDIO_DEVICE_IN_FM_TUNER" role="source" />
+                <devicePort tagName="IN_TELEPHONY_RX" type="AUDIO_DEVICE_IN_TELEPHONY_RX" role="source" />
+            </devicePorts>
+            <routes>
+                <route type="mix" sink="Speaker" sources="primary output,voip_rx output" />
+                <route type="mix" sink="Earpiece" sources="primary output,voip_rx output" />
+                <route type="mix" sink="OUT_WIRED_HEADSET" sources="primary output,voip_rx output" />
+                <route type="mix" sink="OUT_WIRED_HEADPHONE" sources="primary output,voip_rx output" />
+                <route type="mix" sink="OUT_BLUETOOTH_SCO" sources="primary output,voip_rx output" />
+                <route type="mix" sink="OUT_BLUETOOTH_SCO_HEADSET" sources="primary output,voip_rx output" />
+                <route type="mix" sink="OUT_BLUETOOTH_SCO_CARKIT" sources="primary output,voip_rx output" />
+                <route type="mix" sink="OUT_AUX_DIGITAL" sources="primary output,multichannel output" />
+                <route type="mix" sink="OUT_PROXY" sources="primary output,multichannel output" />
+                <route type="mix" sink="OUT_FM" sources="primary output" />
+                <route type="mix" sink="OUT_TELEPHONY_TX" sources="voice_tx output" />
+                <route type="mix" sink="primary input" sources="Built-In Mic,IN_WIRED_HEADSET,IN_BLUETOOTH_SCO_HEADSET,Back Mic,IN_VOICE_CALL,IN_FM_TUNER" />
+                <route type="mix" sink="voice_rx input" sources="IN_TELEPHONY_RX" />
+            </routes>
+        </module>
+        <xi:include href="a2dp_audio_policy_configuration.xml" />
+        <xi:include href="usb_audio_policy_configuration.xml" />
+        <xi:include href="r_submix_audio_policy_configuration.xml" />
+    </modules>
+    <xi:include href="audio_policy_volumes.xml" />
+    <xi:include href="default_volume_tables.xml" />
+</audioPolicyConfiguration>
