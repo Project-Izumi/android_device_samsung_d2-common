@@ -100,9 +100,8 @@ PRODUCT_COPY_FILES += \
     device/samsung/d2-common/keylayout/sec_touchkey.kl:system/usr/keylayout/sec_touchkey.kl \
     device/samsung/d2-common/keylayout/sii9234_rcp.kl:system/usr/keylayout/sii9234_rcp.kl
 
-# Logo
-PRODUCT_COPY_FILES += \
-    device/samsung/d2-common/initlogo.rle:root/initlogo.rle
+# Android 11 init does not load the obsolete root/initlogo.rle resource.
+# Izumi's startup visuals are provided by native bootanimation instead.
 
 # Media configuration
 PRODUCT_COPY_FILES += \
