@@ -12,9 +12,13 @@ PRODUCT_PROPERTY_OVERRIDES += \
     use.voice.path.for.pcm.voip=true
 
 # radio
+ifeq ($(IZUMI_USE_MF1_RADIO),true)
+PRODUCT_PROPERTY_OVERRIDES += rild.libpath=/vendor/lib/mf1/libril-qc-qmi-1.so
+else
 PRODUCT_PROPERTY_OVERRIDES += \
     rild.libpath=/system/lib/libsec-ril.so \
     ro.telephony.ril_class=d2lteRIL
+endif
 
 # gps
 PRODUCT_PROPERTY_OVERRIDES += \
