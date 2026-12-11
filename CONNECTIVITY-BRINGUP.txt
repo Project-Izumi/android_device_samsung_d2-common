@@ -22,7 +22,14 @@ introduced.
 
 Build result alone does not establish radio function. Verify on d2vzw that the
 Wi-Fi and Bluetooth HIDL services register, the driver exposes wlan0, the
-radio toggles on, and a Bluetooth scan succeeds. The fix9 logs also show the
-legacy macloader one-shot exiting with status 255 and EFS failing to mount;
-investigate that separately if WLAN address/calibration initialization still
-fails. Do not weaken SELinux or write to EFS/NV as a workaround.
+radio toggles on, and a Bluetooth scan succeeds.
+
+The fix9 logs show EFS is mounted: macloader reads the Wi-Fi MAC record and
+classifies its CID as semcosh. It then fails creating /data/.cid.info with
+EACCES. The macloader domain has a type transition for that file, but the
+service runs as root without DAC override and without the system group needed
+to write in /data. A follow-up should run macloader as system with the minimum
+groups needed (including wifi for the driver NVRAM parameter), then verify the
+SELinux and Unix permissions. Do not grant dac_override or write EFS/NV as a
+workaround. Until fixed, macloader may not select the device-specific NVRAM
+calibration file.
