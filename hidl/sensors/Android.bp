@@ -1,0 +1,10 @@
+cc_binary {
+    name: "android.hardware.sensors@1.0-service.d2",
+    defaults: ["hidl_defaults"],
+    vendor: true,
+    relative_install_path: "hw",
+    init_rc: ["android.hardware.sensors@1.0-service.d2.rc"],
+    srcs: ["Sensors.cpp", "service.cpp"],
+    shared_libs: ["liblog", "libcutils", "libhardware", "libbase", "libutils", "libhidlbase", "android.hardware.sensors@1.0"],
+    static_libs: ["android.hardware.sensors@1.0-convert"],
+}

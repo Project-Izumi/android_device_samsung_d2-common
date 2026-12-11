@@ -1,0 +1,11 @@
+Sensors.cpp and Sensors.h derive from LineageOS android_hardware_interfaces
+revision bd07a4f9a4247afc67b6495231e11e8704737b40, sensors/1.0/default. Apache-2.0 attribution retained.
+Adapter limited to d2 HAL 0.1: no newer device-tail pointer dereferences;
+legacy metadata normalization; batch maps to setDelay with immediate delivery;
+flush, injection, direct channels unsupported and explicitly rejected.
+No emulated flush completion or hardware batching is claimed. This is a
+bring-up limitation requiring follow-up, not full HIDL conformance.
+
+Legacy sensor_t ABI checked against AOSP android-4.2.2_r1:
+https://android.googlesource.com/platform/hardware/libhardware/+/android-4.2.2_r1/include/hardware/sensors.h
+name/vendor through minDelay, followed by reserved[8]: 68 bytes on ARM32.
