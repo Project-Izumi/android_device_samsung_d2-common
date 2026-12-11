@@ -151,3 +151,9 @@ PRODUCT_PACKAGES += gps.conf
 
 # Legacy Qualcomm display.qservice uses /dev/vndbinder during composer startup.
 PRODUCT_PACKAGES += vndservicemanager
+
+# Android 11 BatteryService and keystore require registered HIDL services.
+PRODUCT_PACKAGES += \
+    android.hardware.health@2.0-service.d2 \
+    android.hardware.keymaster@3.0-impl \
+    android.hardware.keymaster@3.0-service

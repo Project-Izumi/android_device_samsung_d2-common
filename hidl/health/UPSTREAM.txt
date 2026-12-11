@@ -1,0 +1,6 @@
+Adapted from LineageOS android_device_samsung_jf-common
+Revision: 5c8c1b8e9ec738faaa9d164e7dc80a5b65ae7831
+Path: hidl/health
+Only service/module filenames changed from .jf to .d2.
+Empty board hooks use libbatterymonitor power_supply discovery.
+No S4 board configuration or extra SELinux permissions copied.
