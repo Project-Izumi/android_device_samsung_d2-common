@@ -40,6 +40,15 @@ PRODUCT_PACKAGES += \
     android.hardware.power@1.0-service \
     android.hardware.sensors@1.0-service.d2
 
+# Android 11's framework consumes Wi-Fi and Bluetooth through HIDL. The
+# legacy d2 trees provide the BCM4334 nl80211 HAL and Broadcom UART vendor
+# library, but did not install/register their HIDL services.
+PRODUCT_PACKAGES += \
+    android.hardware.bluetooth@1.0-impl \
+    android.hardware.bluetooth@1.0-service \
+    android.hardware.wifi@1.0-service.legacy \
+    libbt-vendor
+
 ## overlays
 DEVICE_PACKAGE_OVERLAYS += device/samsung/d2-common/overlay
 

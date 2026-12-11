@@ -1,0 +1,28 @@
+Project Izumi d2 connectivity bring-up
+
+The Android 11 d2 adaptation had no Wi-Fi or Bluetooth HIDL service wiring.
+On the fix9 device logs, Bluetooth aborted because IBluetoothHci/default was
+unavailable. WifiService reported mWifi == null, and wificond had no usable
+interface. This was before testing the vendor drivers through the Android 11
+framework service layer.
+
+This change packages:
+  android.hardware.bluetooth@1.0-service and -impl
+  Broadcom libbt-vendor configured by bluetooth/vnd_d2.txt
+  android.hardware.wifi@1.0-service.legacy using the existing bcmdhd HAL
+
+The device VINTF manifest declares Bluetooth HIDL 1.0. The Wi-Fi service's
+upstream VINTF fragment is installed with its service module. Existing
+kernel, firmware and calibration assets are retained. The d2 kernel selects
+BCM4334 and appends the detected silicon revision to its configured base
+firmware/NVRAM paths; the packaged _b2 firmware and calibration files match
+that code path. Bluetooth uses the existing BCM4334 HCD patch and /dev/ttyHS0
+UART configuration. No S4 chipset binaries or broad SELinux permissions are
+introduced.
+
+Build result alone does not establish radio function. Verify on d2vzw that the
+Wi-Fi and Bluetooth HIDL services register, the driver exposes wlan0, the
+radio toggles on, and a Bluetooth scan succeeds. The fix9 logs also show the
+legacy macloader one-shot exiting with status 255 and EFS failing to mount;
+investigate that separately if WLAN address/calibration initialization still
+fails. Do not weaken SELinux or write to EFS/NV as a workaround.
